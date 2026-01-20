@@ -29,33 +29,148 @@
             </div>
         </div>
 
-        <canvas id="gameCanvas" width="300" height="600"></canvas>
+        <!-- Floating menu button -->
+        <button id="menuBtn" class="floating-menu-btn">⋮</button>
+
+        <div class="canvas-wrapper">
+            <canvas id="gameCanvas" width="300" height="600"></canvas>
+        </div>
 
         <div class="controls">
-            <div class="control-row">
-                <button id="rotateBtn" class="control-btn">↻</button>
-            </div>
-            <div class="control-row">
+            <div class="control-row main-controls">
                 <button id="leftBtn" class="control-btn">←</button>
                 <button id="downBtn" class="control-btn">↓</button>
+                <button id="rotateBtn" class="control-btn">↻</button>
                 <button id="rightBtn" class="control-btn">→</button>
             </div>
             <div class="control-row">
                 <button id="dropBtn" class="control-btn wide">Drop</button>
             </div>
-            <div class="control-row">
-                <button id="pauseBtn" class="control-btn wide">Pause</button>
+        </div>
+    </div>
+
+    <!-- Start Screen -->
+    <div id="startScreen" class="overlay">
+        <div class="overlay-content start-content">
+            <h1 class="game-title">STACKR</h1>
+            <p class="game-subtitle">Falling Block Puzzle</p>
+
+            <div class="start-stats">
+                <div class="stat-item">
+                    <span class="stat-label">High Score</span>
+                    <span id="startHighScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Games Played</span>
+                    <span id="startGamesPlayed" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="startBtn" class="control-btn wide primary">Start Game</button>
+                <button id="startLeaderboardBtn" class="control-btn wide secondary">Leaderboard</button>
+            </div>
+
+            <p class="controls-hint">Swipe or tap to play</p>
+        </div>
+    </div>
+
+    <!-- Paused Overlay -->
+    <div id="pausedOverlay" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Paused</h2>
+            <p class="quit-score">Score: <span id="pausedScore">0</span></p>
+            <div class="button-group">
+                <button id="resumeBtn" class="control-btn wide primary">Resume</button>
+                <button id="pausedQuitBtn" class="control-btn wide secondary">Quit Game</button>
             </div>
         </div>
     </div>
 
+    <!-- Game Menu -->
+    <div id="gameMenu" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Menu</h2>
+            <div class="button-group">
+                <button id="menuResumeBtn" class="control-btn wide primary">Resume</button>
+                <button id="menuQuitBtn" class="control-btn wide secondary">Quit Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quit Confirmation -->
+    <div id="quitConfirm" class="overlay hidden">
+        <div class="overlay-content">
+            <h2>Quit Game?</h2>
+            <p class="quit-score">Current Score: <span id="quitScore">0</span></p>
+
+            <div class="name-section">
+                <label for="quitPlayerName">Save your score</label>
+                <input type="text" id="quitPlayerName" maxlength="20" placeholder="Enter your name">
+            </div>
+
+            <div class="button-group">
+                <button id="quitSaveBtn" class="control-btn wide primary">Save & Quit</button>
+                <button id="quitNoSaveBtn" class="control-btn wide secondary">Quit Without Saving</button>
+                <button id="quitCancelBtn" class="control-btn wide">Resume Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Over -->
     <div id="gameOver" class="overlay hidden">
         <div class="overlay-content">
             <h2>Game Over</h2>
-            <p>Score: <span id="finalScore">0</span></p>
-            <button id="restartBtn" class="control-btn wide">Play Again</button>
+
+            <div class="final-stats">
+                <div class="stat-row">
+                    <span class="stat-label">Score</span>
+                    <span id="finalScore" class="stat-value">0</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Level</span>
+                    <span id="finalLevel" class="stat-value">1</span>
+                </div>
+                <div class="stat-row">
+                    <span class="stat-label">Lines</span>
+                    <span id="finalLines" class="stat-value">0</span>
+                </div>
+            </div>
+
+            <div id="newHighScore" class="high-score-banner hidden">
+                NEW HIGH SCORE!
+            </div>
+
+            <div class="name-section">
+                <label for="playerName">Name</label>
+                <input type="text" id="playerName" maxlength="20" placeholder="Enter your name">
+            </div>
+
+            <div class="button-group">
+                <button id="submitBtn" class="control-btn wide primary">Submit Score</button>
+                <button id="restartBtn" class="control-btn wide">Play Again</button>
+                <button id="leaderboardBtn" class="control-btn wide secondary">Leaderboard</button>
+            </div>
         </div>
     </div>
+
+    <!-- Leaderboard -->
+    <div id="leaderboard" class="overlay hidden">
+        <div class="overlay-content leaderboard-content">
+            <h2>Leaderboard</h2>
+            <div class="period-toggle">
+                <button id="allTimeBtn" class="toggle-btn active">All Time</button>
+                <button id="weeklyBtn" class="toggle-btn">This Week</button>
+            </div>
+            <div id="leaderboardList" class="leaderboard-list">
+                <p class="loading">Loading...</p>
+            </div>
+            <button id="closeLeaderboardBtn" class="control-btn wide">Close</button>
+        </div>
+    </div>
+
+    <!-- Achievement Popup -->
+    <div id="achievementPopup"></div>
 
     <script src="stackr.js"></script>
 </body>
