@@ -187,15 +187,35 @@ class BagRandomizer {
         return shapes;
     }
 
+    // Better random using crypto API when available
+    getRandomInt(max) {
+        if (window.crypto && window.crypto.getRandomValues) {
+            const array = new Uint32Array(1);
+            window.crypto.getRandomValues(array);
+            return array[0] % max;
+        }
+        return Math.floor(Math.random() * max);
+    }
+
+    shuffle(array) {
+        // Fisher-Yates with crypto random
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = this.getRandomInt(i + 1);
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
     next() {
         if (this.bag.length === 0) {
             this.bag = Object.keys(this.getAvailableShapes());
-            for (let i = this.bag.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [this.bag[i], this.bag[j]] = [this.bag[j], this.bag[i]];
-            }
+            this.shuffle(this.bag);
         }
-        return this.bag.pop();
+        // Pick from random position instead of always end
+        const idx = this.getRandomInt(this.bag.length);
+        const piece = this.bag[idx];
+        this.bag.splice(idx, 1);
+        return piece;
     }
 
     reset() {
